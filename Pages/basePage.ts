@@ -1,4 +1,5 @@
 import { Page, Locator, expect } from "@playwright/test";
+import path from "node:path";
 
 export class basePage{
 
