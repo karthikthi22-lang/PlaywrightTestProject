@@ -11,6 +11,7 @@ export class ScreenshotUtil {
 
         const testName = test.info().title;
 
+        const sanitizedName = testName.replace(/[^a-zA-Z0-9-_]/g, '_');
         const screenshotDir = path.join(
             process.cwd(),
             'screenshots'
@@ -22,7 +23,7 @@ export class ScreenshotUtil {
         }
 
         // Generate screenshot file name
-        const fileName = `${testName}_${Date.now()}.png`;
+        const fileName = `${sanitizedName}_${Date.now()}.png`;
 
         const filePath = path.join(screenshotDir, fileName);
 

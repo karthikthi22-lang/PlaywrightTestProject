@@ -13,16 +13,21 @@ export class loginPage extends basePage{
 constructor(page:Page){
 super(page);
 
-this.username = page.getByPlaceholder("Username")
-this.password = page.getByPlaceholder("Password")
+this.username = page.locator('//input[@data-test="username"]')
+this.password = page.locator('//input[@data-test="password"]')
 this.loginbutton = page.getByRole('button', {'name':'Login'})
 this.errorMessage = page.locator('//div[@class="error-message-container error"]')
 
 } 
 
 async login(user:string , pass:string):Promise<void>{
+
+await expect(this.username).toBeVisible()
+await expect(this.password).toBeVisible()     
 await this.enterText(this.username, user)
+await expect(this.username).toHaveValue(user)
 await this.enterText(this.password, pass)
+await expect(this.password).toHaveValue(pass)
 await this.clickElement(this.loginbutton)
 }
 

@@ -1,4 +1,3 @@
-//import { Page, Locator, Browser, BrowserContext } from "@playwright/test";
 import {browserFactory} from '../browserFactory/browserConfig';
 import {loginPage} from '../Pages/LoginPage';
 import {test, expect} from '../Fixtures/CustomFixtures';
@@ -25,13 +24,17 @@ test.describe('Data Driven Login Tests', () => {
                     "https://www.saucedemo.com/"
                 );
 
-                const encryptedPassword = data.Password;
-                const decryptedPassword =
+                 let encryptedPassword;
+                 encryptedPassword = data.Password;
+                 if(index==0 || index==1||index==2 ){
+                 encryptedPassword =
                     CryptoUtil.decryptPassword(encryptedPassword);
+                 }
 
+                 console.log("Password is ", encryptedPassword)
                 await loginPage.login(
                     data.Username,
-                    decryptedPassword
+                    encryptedPassword
                 );
 
                 if (data.Expected === 'Success') {

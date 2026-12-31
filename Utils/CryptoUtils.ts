@@ -45,7 +45,7 @@ console.log("Encryted text ", encrypted)
 
         decrypted += decipher.final('utf8');
 
-       // console.log("Decryted Text", decrypted)
+        console.log("Decryted Text", decrypted)
         return decrypted;
     }
 

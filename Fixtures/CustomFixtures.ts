@@ -16,8 +16,7 @@ import { basePage } from '../Pages/basePage'
 // Test-scoped fixtures
 type MyFixtures = {
     context: BrowserContext;
-    page: Page;
-
+    page: Page;    
     basePage: basePage;
     loginPage: loginPage;
    
