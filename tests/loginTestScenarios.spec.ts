@@ -9,8 +9,10 @@ import { CryptoUtil } from '../Utils/CryptoUtils';
 test.describe('Login Scenarios', ()=>{
 
 
-test('TC001_InvalidUsername',async({})=>{
+test('TC001_InvalidUsername',async({secondMessage})=>{
 
+    console.log("Hi Welcome")
+    console.log(secondMessage)
 
 
 
